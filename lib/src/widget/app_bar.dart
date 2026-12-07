@@ -115,6 +115,8 @@ class NeumorphicAppBar extends StatefulWidget implements PreferredSizeWidget {
       case TargetPlatform.macOS:
         return actions == null || actions!.length < 2;
     }
+
+    return false;
   }
 }
 
@@ -178,11 +180,13 @@ class NeumorphicAppBarState extends State<NeumorphicAppBar> {
 
     Widget? title = widget.title;
     if (title != null) {
-      final AppBarTheme appBarTheme = AppBarTheme.of(context);
+      final appBarTheme = AppBarTheme.of(context);
+      final TextStyle titleStyle =
+          appBarTheme.titleTextStyle ?? Theme.of(context).textTheme.titleLarge!;
       title = DefaultTextStyle(
-        style: (appBarTheme.textTheme?.headline5 ??
-                Theme.of(context).textTheme.headline5!)
-            .merge(widget.textStyle ?? nTheme?.current?.appBarTheme.textStyle),
+        style: titleStyle.merge(
+          widget.textStyle ?? nTheme?.current?.appBarTheme.textStyle,
+        ),
         softWrap: false,
         overflow: TextOverflow.ellipsis,
         child: title,

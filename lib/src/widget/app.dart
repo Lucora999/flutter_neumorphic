@@ -74,6 +74,7 @@ class NeumorphicApp extends StatelessWidget {
 
   ThemeData _getMaterialTheme(NeumorphicThemeData theme) {
     final color = theme.accentColor;
+    final brightness = ThemeData.estimateBrightnessForColor(theme.baseColor);
 
     if (color is MaterialColor) {
       return ThemeData(
@@ -85,14 +86,17 @@ class NeumorphicApp extends StatelessWidget {
     }
 
     return ThemeData(
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: theme.accentColor,
+        brightness: brightness,
+      ).copyWith(
+        primary: theme.accentColor,
+        secondary: theme.variantColor,
+        surface: theme.baseColor,
+      ),
       primaryColor: theme.accentColor,
-      accentColor: theme.variantColor,
       iconTheme: theme.iconTheme,
-      brightness: ThemeData.estimateBrightnessForColor(theme.baseColor),
-      primaryColorBrightness:
-          ThemeData.estimateBrightnessForColor(theme.accentColor),
-      accentColorBrightness:
-          ThemeData.estimateBrightnessForColor(theme.variantColor),
+      brightness: brightness,
       textTheme: theme.textTheme,
       scaffoldBackgroundColor: theme.baseColor,
     );
